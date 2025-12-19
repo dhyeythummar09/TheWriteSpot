@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head.ejs') %>
+    <title>Login</title>
+</head>
+<body>
+    <div id="nav"><%- include('./partials/nav.ejs') %></div>
+    <div id="content">
+        <form class="common-form" action="/user/login" method="POST">
+        <div class="form-title">User Login</div><hr class="form-hr">
+        <div class="form-field">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-control" id="email" aria-describedby="emailHelp" required>
+            <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+        </div>
+        <div class="form-field">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" id="password" required>
+            <p class="forgot-password"><a href="/user/reset-password" class="forgot-password-link">Forgot Password?</a></p>
+        </div>
+        <button type="submit" class="form-submit-btn">Submit</button>
+        </form><br>
+    </div>
+    <%- include('./partials/script.ejs') %>
+</body>
+</html>

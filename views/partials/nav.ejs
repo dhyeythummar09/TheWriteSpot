@@ -1,0 +1,43 @@
+<nav>
+  <div class="navbar">
+    <a class="logo" href="/">TheWriteSpot</a>
+    <ul class="nav-list">
+        <li class="nav-items">
+          <a class="nav-link" aria-current="page" href="/"><img class="icons" src="/images/home.png"> Home</a>
+        </li>
+        <% if(locals.user) { %>
+          <li class="nav-items">
+            <a class="nav-link" href="/blog/add-new"><img class="icons" id="homeImage" src="/images/addBlog.png">  Add Blog</a>
+          </li>
+          <li class="nav-items dropdown">
+            <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img class="icons" id="profile-image" src="<%=user.profileImageURL%>"> <%=user.fullName%><span class="arrow"> ▼</span>
+            </a>
+            <ul class="dropdown-items">
+              <li><a class="dropdown-link" href="/user/userProfile">👤 View Profile</a></li>
+              <li><a class="dropdown-link" href="/user/logout">⏻ Logout</a></li>
+            </ul>
+          </li>
+        <% } else { %>
+          <li class="nav-items">
+            <a  class="nav-link" href="/user/signup"><img class="icons" src="/images/createAccount.webp"> Create Account</a>
+          </li>
+          <li class="nav-items">
+            <a class="nav-link" href="/user/login"><img class="icons" src="/images/login.png"> Login</a>
+          </li>
+        <% } %>
+    </ul>
+  </div>
+  <div class="nav-message" role="alert"> 
+    <% if (locals.message) { %>
+    <span>Message : </span>
+    <span>Message : <%= message %></span>
+    <% }%>
+  </div>  
+  <div class="nav-error" role="alert">
+    <% if (locals.error) { %>
+    <span>Error : </span>
+    <span>Error : <%= error %></span>
+    <% }%>
+  </div>
+</nav>

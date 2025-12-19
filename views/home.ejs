@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head.ejs') %>
+    <link rel="styleshseet" >
+    <title>HomePage</title>
+</head>
+<body>
+    <div id="nav"><%- include('./partials/nav.ejs') %></div>
+    <div id="content">
+      <div class="display-blogs">
+        <% blogs.forEach((blog) => { %>
+            <div class="blog-card" style="width: 18rem;">
+            <img src="<%= blog.coverImageURL %>" class="blog-card-img" alt="Blog-Image" style="width: 250px; height: auto;">
+            <div class="blog-card-body">
+                <h5 class="blog-card-title"><%=blog.title%></h5>
+                <a href="/blog/<%= blog._id %>" class="btn btn-primary">View</a>
+            </div>
+            </div>
+        <% }); %>
+    </div>
+    <%- include('./partials/script.ejs') %>
+</body>
+</html>

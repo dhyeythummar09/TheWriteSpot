@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head.ejs') %>
+    <title>SignUp</title>
+</head>
+<body>
+    <div id="nav"><%- include('./partials/nav.ejs') %></div>
+    <div id="content">
+        <form class="common-form" action="/user/signup" method="POST" enctype="multipart/form-data">
+        <div class="form-title">User SignUp</div><hr class="form-hr">
+        <div class="form-field">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" name="fullName" class="form-control" id="fullName" aria-describedby="fullName" required>
+        </div>
+        <div class="form-field">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-control" id="email" aria-describedby="emailHelp" required>
+            <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+        </div>
+        <div class="form-field">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" id="password" required>
+        </div>
+        <div class="form-field">
+            <label for="profileImage" class="form-label">Profile Image :</label>
+            <input id="profileImage" name="profileImage" type="file" class="form-control"  aria-describedby="profileImage"/>
+        </div>
+        <button type="submit" class="form-submit-btn">Submit</button>
+        </form>
+    </div>
+    <%- include('./partials/script.ejs') %>
+</body>
+</html>
